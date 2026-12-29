@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.pixelpics.pixel_pics",
+      "sha256_cert_fingerprints": [
+        "EF:8B:6E:06:57:64:DB:14:A5:E9:9A:B6:B4:82:5B:9A:7B:67:17:C6:02:1B:4A:B4:05:51:E1:B8:E7:A5:87:79"
+      ]
+    }
+  }
+]

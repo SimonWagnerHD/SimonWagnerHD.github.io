@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pixel Pics</title>
+<meta property="og:title" content="Ein Rätsel für dich">
+<meta property="og:description" content="Antippen, um es in Pixel Pics zu öffnen.">
+<style>
+  body { font: 17px/1.5 system-ui, sans-serif; margin: 0; background: #fbf8ff; color: #1b1b21; }
+  main { max-width: 26rem; margin: 0 auto; padding: 3rem 1.25rem; text-align: center; }
+  h1 { margin: 0 0 1.5rem; font-size: 1.6rem; }
+  svg { width: 9rem; }
+  code { display: block; margin: 1.5rem 0; padding: .8rem; background: #e4e1ec; border-radius: .6rem; overflow-wrap: anywhere; }
+  a.button, button { display: block; box-sizing: border-box; width: 100%; margin: .7rem 0; padding: .8rem; border-radius: 2rem; border: 1px solid #505b92; font: inherit; text-decoration: none; cursor: pointer; background: none; color: #505b92; }
+  a.button { background: #505b92; color: #fff; }
+  .note { color: #5b5b66; font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 34 34" role="img" aria-label="Segelboot aus Würfeln">
+    <g stroke="#000" stroke-width="1.2">
+      <g fill="#fff"><path d="M12 1h9v9h-9zM12 12h9v9h-9zM23 12h9v9h-9z"/></g>
+      <g fill="#b07337"><path d="M1 23h9v9H1zM12 23h9v9h-9zM23 23h9v9h-9z"/></g>
+    </g>
+  </svg>
+  <h1>Pixel Pics</h1>
+  <div id="puzzle" hidden>
+    <p>Jemand hat dir ein Rätsel geschickt.</p>
+    <a class="button" id="open">In der App öffnen</a>
+    <code id="code"></code>
+    <button id="copy">Code kopieren</button>
+    <p class="note">Falls sich die App nicht öffnet: Code kopieren und in der App unter „Meine Rätsel“ auf „Rätsel einfügen“ tippen.</p>
+  </div>
+  <p id="none">In diesem Link steckt kein Rätsel.</p>
+  <p class="note">Du hast die App noch nicht? Frag die Person, die dir den Link geschickt hat.</p>
+</main>
+<script>
+  // The code stands after the "#", so it is never sent to the web server.
+  function show() {
+    const match = /PP\d+(-[0-9A-Z]{1,5})+/i.exec(location.hash);
+    document.getElementById('puzzle').hidden = !match;
+    document.getElementById('none').hidden = !!match;
+    if (!match) return;
+    document.getElementById('code').textContent = match[0];
+    document.getElementById('open').href = 'pixelpics://open/#' + match[0];
+  }
+  document.getElementById('copy').onclick = async (event) => {
+    const code = document.getElementById('code');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      event.target.textContent = 'Kopiert';
+    } catch {
+      getSelection().selectAllChildren(code);
+    }
+  };
+  addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
