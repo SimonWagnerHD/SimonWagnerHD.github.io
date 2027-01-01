@@ -4,54 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b2d42">
 <title>Pixel Pics</title>
-<meta property="og:title" content="Ein Rätsel für dich">
-<meta property="og:description" content="Antippen, um es in Pixel Pics zu öffnen.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Ein Rätsel für dich · A puzzle for you">
+<meta property="og:description" content="Antippen, um es in Pixel Pics zu öffnen. · Tap to open it in Pixel Pics.">
+<meta property="og:image" content="https://simonwagnerhd.github.io/pixelpics/icon.png">
 <style>
-  body { font: 17px/1.5 system-ui, sans-serif; margin: 0; background: #fbf8ff; color: #1b1b21; }
-  main { max-width: 26rem; margin: 0 auto; padding: 3rem 1.25rem; text-align: center; }
-  h1 { margin: 0 0 1.5rem; font-size: 1.6rem; }
-  svg { width: 9rem; }
-  code { display: block; margin: 1.5rem 0; padding: .8rem; background: #e4e1ec; border-radius: .6rem; overflow-wrap: anywhere; }
-  a.button, button { display: block; box-sizing: border-box; width: 100%; margin: .7rem 0; padding: .8rem; border-radius: 2rem; border: 1px solid #505b92; font: inherit; text-decoration: none; cursor: pointer; background: none; color: #505b92; }
-  a.button { background: #505b92; color: #fff; }
+  body { font: 17px/1.5 system-ui, sans-serif; margin: 0; background: #f0f0fa; color: #2b2d42; }
+  /* Only one language is shown. */
+  html[lang=de] [lang=en], html[lang=en] [lang=de], [hidden] { display: none !important; }
+  main { max-width: 26rem; margin: 0 auto; padding: 2.5rem 1.25rem; text-align: center; }
+  h1 { margin: .8rem 0 1.5rem; font-size: 1.9rem; letter-spacing: .05em; }
+  img { width: 8rem; height: 8rem; }
+  code { display: block; margin: 1.5rem 0; padding: .8rem; background: #fff; border: 3px solid #2b2d42; overflow-wrap: anywhere; }
+  a.button, button { display: block; box-sizing: border-box; width: 100%; margin: .9rem 0; padding: .8rem; border: 3px solid #2b2d42; border-radius: 0; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; background: #fff; color: #2b2d42; box-shadow: 0 5px 0 #b9bbd0; }
+  a.button { background: #2b2d42; color: #fff; box-shadow: 0 5px 0 #8fd14f; }
+  a.button:active, button:active { transform: translateY(4px); box-shadow: 0 1px 0 #2b2d42; }
+  #language { width: auto; margin: 2rem auto 0; padding: .2rem .8rem; border: 0; box-shadow: none; background: none; text-decoration: underline; font-weight: 400; }
   .note { color: #5b5b66; font-size: .95rem; }
 </style>
 </head>
 <body>
 <main>
-  <svg viewBox="0 0 34 34" role="img" aria-label="Segelboot aus Würfeln">
-    <g stroke="#000" stroke-width="1.2">
-      <g fill="#fff"><path d="M12 1h9v9h-9zM12 12h9v9h-9zM23 12h9v9h-9z"/></g>
-      <g fill="#b07337"><path d="M1 23h9v9H1zM12 23h9v9h-9zM23 23h9v9h-9z"/></g>
-    </g>
-  </svg>
+  <img src="icon.png" alt="">
   <h1>Pixel Pics</h1>
   <div id="puzzle" hidden>
-    <p>Jemand hat dir ein Rätsel geschickt.</p>
-    <a class="button" id="open">In der App öffnen</a>
+    <p><span lang="de">Jemand hat dir ein Rätsel geschickt.</span><span lang="en">Someone has sent you a puzzle.</span></p>
+    <p id="flip" hidden><span lang="de">Es ist für den Modus „Pixel Flip“. Dafür brauchst du mindestens Version 0.3.0.</span><span lang="en">It is for the mode “Pixel Flip”. You need at least version 0.3.0 for it.</span></p>
+    <a class="button" id="open"><span lang="de">In der App öffnen</span><span lang="en">Open in the app</span></a>
     <code id="code"></code>
-    <button id="copy">Code kopieren</button>
-    <p class="note">Falls sich die App nicht öffnet: Code kopieren und in der App unter „Meine Rätsel“ auf „Rätsel einfügen“ tippen.</p>
+    <button id="copy"><span lang="de">Code kopieren</span><span lang="en">Copy code</span></button>
+    <p class="note"><span lang="de">Falls sich die App nicht öffnet: Code kopieren und in der App unter „Meine Rätsel“ auf „Rätsel einfügen“ tippen.</span><span lang="en">If the app does not open: copy the code, and in the app, tap “Add puzzle” under “My puzzles”.</span></p>
   </div>
-  <p id="none">In diesem Link steckt kein Rätsel.</p>
-  <p class="note">Du hast die App noch nicht? Frag die Person, die dir den Link geschickt hat.</p>
+  <p id="none"><span lang="de">In diesem Link steckt kein Rätsel.</span><span lang="en">There is no puzzle in this link.</span></p>
+  <p class="note"><span lang="de">Du hast die App noch nicht? Frag die Person, die dir den Link geschickt hat.</span><span lang="en">Don’t have the app yet? Ask the person who sent you the link.</span></p>
+  <button id="language"><span lang="de">English</span><span lang="en">Deutsch</span></button>
 </main>
 <script>
+  const root = document.documentElement;
+  // The app chooses its language in the same way.
+  root.lang = /^de/i.test(navigator.language) ? 'de' : 'en';
+  document.getElementById('language').onclick = () => {
+    root.lang = root.lang === 'de' ? 'en' : 'de';
+  };
+
   // The code stands after the "#", so it is never sent to the web server.
   function show() {
-    const match = /PP\d+(-[0-9A-Z]{1,5})+/i.exec(location.hash);
+    const match = /PP(\d+)(-[0-9A-Z]{1,5})+/i.exec(location.hash);
     document.getElementById('puzzle').hidden = !match;
     document.getElementById('none').hidden = !!match;
     if (!match) return;
+    document.getElementById('flip').hidden = match[1] !== '2';
     document.getElementById('code').textContent = match[0];
     document.getElementById('open').href = 'pixelpics://open/#' + match[0];
   }
   document.getElementById('copy').onclick = async (event) => {
+    const button = event.currentTarget;
     const code = document.getElementById('code');
     try {
       await navigator.clipboard.writeText(code.textContent);
-      event.target.textContent = 'Kopiert';
+      button.innerHTML = '<span lang="de">Kopiert</span><span lang="en">Copied</span>';
     } catch {
       getSelection().selectAllChildren(code);
     }
